@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Show environment
+        run: |
+          python --version
+          python -c "import sys; print('UTF-8:', sys.getfilesystemencoding())"
+
+      - name: Run unit tests
+        run: python -W error::ResourceWarning -m unittest discover -s tests -t .
+
+      - name: Quickstart self-check
+        run: python examples/quickstart_check.py
+
+      - name: End-to-end demo
+        run: python examples/demo_scenario.py
+
+      - name: Blind evaluation + negative control
+        run: |
+          python eval/run_blind.py
+          python eval/negative_control.py
