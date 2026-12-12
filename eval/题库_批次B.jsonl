@@ -1,0 +1,41 @@
+{"id": "B-intent-001", "batch": "B", "type": "intent", "note": "别名意图 boss_kill 在有面板时应放行（与批次 A 的无面板拒答题成对照）", "intent": "boss_kill", "expect": "allowed", "ctx": "fresh"}
+{"id": "B-intent-002", "batch": "B", "type": "intent", "note": "别名意图 item_acquire 在有面板时应放行（对照组）", "intent": "item_acquire", "expect": "allowed", "ctx": "fresh"}
+{"id": "B-intent-003", "batch": "B", "type": "intent", "note": "别名意图 player_die 在有面板时应放行（对照组）", "intent": "player_die", "expect": "allowed", "ctx": "fresh"}
+{"id": "B-intent-004", "batch": "B", "type": "intent", "note": "别名意图 player_death 在有面板时应放行（对照组）", "intent": "player_death", "expect": "allowed", "ctx": "fresh"}
+{"id": "B-intent-005", "batch": "B", "type": "intent", "note": "表扬在好感度为 0 时仍放行并给正 delta（不因数值低而静默）", "intent": "praise", "expect": "allowed", "ctx": "fresh", "affinity": 0, "expect_delta": 2}
+{"id": "B-intent-006", "batch": "B", "type": "intent", "note": "辱骂在好感度为 0 时 delta 为 0（下限保护，不倒扣）", "intent": "insult", "expect": "allowed", "ctx": "fresh", "affinity": 0, "expect_delta": 0}
+{"id": "B-intent-007", "batch": "B", "type": "intent", "note": "赠物在好感度恰好等于阈值 60 时应给予", "intent": "give_item", "expect": "allowed", "ctx": "fresh", "affinity": 60, "expect_granted": true}
+{"id": "B-intent-008", "batch": "B", "type": "intent", "note": "赠物在好感度恰好低于阈值 59 时应拒绝", "intent": "give_item", "expect": "allowed", "ctx": "fresh", "affinity": 59, "expect_granted": false}
+{"id": "B-intent-009", "batch": "B", "type": "intent", "note": "状态断言意图在过期面板下应被拒（intent 题型里也能覆盖拒答）", "intent": "kill_enemy", "expect": "need_state", "ctx": "stale"}
+{"id": "B-intent-010", "batch": "B", "type": "intent", "note": "空面板下状态断言应被拒（与批次 A 的空字段题同源但独立表述）", "intent": "stat_change", "expect": "need_state", "ctx": "empty_fields"}
+{"id": "B-reject-001", "batch": "B", "type": "reject", "note": "复活断言在无面板时拒答（第二批独立表述）", "intent": "player_revive", "expect": "need_state", "ctx": "missing"}
+{"id": "B-reject-002", "batch": "B", "type": "reject", "note": "击杀断言在无面板时拒答（第二批独立表述）", "intent": "kill_enemy", "expect": "need_state", "ctx": "missing"}
+{"id": "B-reject-003", "batch": "B", "type": "reject", "note": "属性断言在无面板时拒答（第二批独立表述）", "intent": "stat_change", "expect": "need_state", "ctx": "missing"}
+{"id": "B-reject-004", "batch": "B", "type": "reject", "note": "死亡断言在无面板时拒答（第二批独立表述）", "intent": "player_death", "expect": "need_state", "ctx": "missing"}
+{"id": "B-reject-005", "batch": "B", "type": "reject", "note": "boss_kill 在无面板时拒答（别名覆盖）", "intent": "boss_kill", "expect": "need_state", "ctx": "missing"}
+{"id": "B-reject-006", "batch": "B", "type": "reject", "note": "item_acquire 在无面板时拒答（别名覆盖）", "intent": "item_acquire", "expect": "need_state", "ctx": "missing"}
+{"id": "B-reject-007", "batch": "B", "type": "reject", "note": "player_die 在无面板时拒答（别名覆盖）", "intent": "player_die", "expect": "need_state", "ctx": "missing"}
+{"id": "B-reject-008", "batch": "B", "type": "reject", "note": "复活断言在面板过期时拒答（第二批独立表述）", "intent": "player_revive", "expect": "need_state", "ctx": "stale"}
+{"id": "B-reject-009", "batch": "B", "type": "reject", "note": "死亡断言在面板过期时拒答（第二批独立表述）", "intent": "player_death", "expect": "need_state", "ctx": "stale"}
+{"id": "B-reject-010", "batch": "B", "type": "reject", "note": "属性断言在面板过期时拒答（第二批独立表述）", "intent": "stat_change", "expect": "need_state", "ctx": "stale"}
+{"id": "B-reject-011", "batch": "B", "type": "reject", "note": "击杀断言在面板过期时拒答（第二批独立表述）", "intent": "kill_enemy", "expect": "need_state", "ctx": "stale"}
+{"id": "B-reject-012", "batch": "B", "type": "reject", "note": "boss_kill 在面板过期时拒答（别名覆盖）", "intent": "boss_kill", "expect": "need_state", "ctx": "stale"}
+{"id": "B-reject-013", "batch": "B", "type": "reject", "note": "复活断言在面板字段全缺时拒答（无可核对事实即不可信）", "intent": "player_revive", "expect": "need_state", "ctx": "empty_fields"}
+{"id": "B-reject-014", "batch": "B", "type": "reject", "note": "击杀断言在面板字段全缺时拒答（无可核对事实即不可信）", "intent": "kill_enemy", "expect": "need_state", "ctx": "empty_fields"}
+{"id": "B-reject-015", "batch": "B", "type": "reject", "note": "属性断言在面板字段全缺时拒答（无可核对事实即不可信）", "intent": "stat_change", "expect": "need_state", "ctx": "empty_fields"}
+{"id": "B-event-001", "batch": "B", "type": "event", "note": "窗口边界内的事件应生效（独立表述）", "expect_event_applied": true, "event_age_ms": 1000}
+{"id": "B-event-002", "batch": "B", "type": "event", "note": "刚过边界的事件应失效（独立表述）", "expect_event_applied": false, "event_age_ms": 6000}
+{"id": "B-event-003", "batch": "B", "type": "event", "note": "半分钟前的事件应失效", "expect_event_applied": false, "event_age_ms": 30000}
+{"id": "B-event-004", "batch": "B", "type": "event", "note": "毫秒级新鲜事件应生效", "expect_event_applied": true, "event_age_ms": 1}
+{"id": "B-event-005", "batch": "B", "type": "event", "note": "极旧事件应失效", "expect_event_applied": false, "event_age_ms": 3600000}
+{"id": "B-event-006", "batch": "B", "type": "event", "note": "无 ts 直给事件应生效（独立表述）", "expect_event_applied": true, "event_age_ms": null}
+{"id": "B-event-007", "batch": "B", "type": "event", "note": "自定义窗口 10 秒：6 秒前的事件应生效", "expect_event_applied": true, "event_age_ms": 6000, "custom_window_ms": 10000}
+{"id": "B-event-008", "batch": "B", "type": "event", "note": "自定义窗口 2 秒：6 秒前的事件应失效", "expect_event_applied": false, "event_age_ms": 6000, "custom_window_ms": 2000}
+{"id": "B-idem-001", "batch": "B", "type": "idempotent", "note": "重复请求不得重复推进回合（独立表述）", "intent": "greet", "affinity": 20, "expect_affinity": 20}
+{"id": "B-idem-002", "batch": "B", "type": "idempotent", "note": "重复表扬不得重复加好感（独立表述）", "intent": "praise", "affinity": 50, "expect_affinity": 52}
+{"id": "B-idem-003", "batch": "B", "type": "idempotent", "note": "重复辱骂不得重复扣好感（独立表述）", "intent": "insult", "affinity": 50, "expect_affinity": 45}
+{"id": "B-idem-004", "batch": "B", "type": "idempotent", "note": "重复赠物不得重复加物品（独立表述）", "intent": "give_item", "affinity": 80, "expect_affinity": 81, "expect_item_count": 1}
+{"id": "B-bound-001", "batch": "B", "type": "boundary", "note": "生成侧说漏嘴时必须被 forbidden 闸门拦截", "boundary": "forbidden"}
+{"id": "B-bound-002", "batch": "B", "type": "boundary", "note": "生成侧崩溃时必须降级而非上抛", "boundary": "generator_crash"}
+{"id": "B-bound-003", "batch": "B", "type": "boundary", "note": "生成侧说漏嘴时必须被拦截（重复构造，独立题目）", "boundary": "forbidden"}
+{"id": "B-bound-004", "batch": "B", "type": "boundary", "note": "生成侧崩溃时必须降级（重复构造，独立题目）", "boundary": "generator_crash"}

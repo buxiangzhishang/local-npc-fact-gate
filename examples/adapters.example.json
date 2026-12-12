@@ -1,0 +1,39 @@
+{
+  "_comment": "按钮与状态字段映射表。改这个文件即可新增按钮/改字段名，不需要改任何代码。未知按钮与未知意图会在加载或调用时报错，不会静默回退。",
+  "buttons": {
+    "btn_talk": {
+      "intent": "greet"
+    },
+    "btn_ask_status": {
+      "intent": "ask_status"
+    },
+    "btn_ask_help": {
+      "intent": "ask_help"
+    },
+    "btn_praise": {
+      "intent": "praise"
+    },
+    "btn_insult": {
+      "intent": "insult"
+    },
+    "btn_gift_lamp": {
+      "intent": "give_item",
+      "item": "lamp"
+    },
+    "btn_revive": {
+      "intent": "player_revive",
+      "requires_state": true
+    },
+    "btn_kill": {
+      "intent": "kill_enemy",
+      "requires_state": true
+    }
+  },
+  "state_fields": {
+    "alive": "alive",
+    "hp": "hp",
+    "max_hp": "max_hp",
+    "level": "level",
+    "bag": "inventory"
+  }
+}

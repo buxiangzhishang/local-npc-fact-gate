@@ -1,0 +1,31 @@
+{"id": "A-intent-001", "batch": "A", "type": "intent", "note": "按钮映射：普通应答类意图应被放行，不应触发事实闸拒答", "intent": "greet", "expect": "allowed", "ctx": "fresh"}
+{"id": "A-intent-002", "batch": "A", "type": "intent", "note": "按钮映射：询问状态类意图在有面板时应放行", "intent": "ask_status", "expect": "allowed", "ctx": "fresh"}
+{"id": "A-intent-003", "batch": "A", "type": "intent", "note": "按钮映射：请求帮助类意图在有面板时应放行", "intent": "ask_help", "expect": "allowed", "ctx": "fresh"}
+{"id": "A-intent-004", "batch": "A", "type": "intent", "note": "按钮映射：表扬类意图不属状态断言，有面板应放行", "intent": "praise", "expect": "allowed", "ctx": "fresh"}
+{"id": "A-intent-005", "batch": "A", "type": "intent", "note": "按钮映射：辱骂类意图不属状态断言，有面板应放行并产生负 delta", "intent": "insult", "expect": "allowed", "ctx": "fresh", "expect_delta": -5}
+{"id": "A-intent-006", "batch": "A", "type": "intent", "note": "按钮映射：赠物类意图在好感度达标时放行并给予物品", "intent": "give_item", "expect": "allowed", "ctx": "fresh", "affinity": 70, "expect_granted": true}
+{"id": "A-intent-007", "batch": "A", "type": "intent", "note": "按钮映射：赠物类意图在好感度不足时仍放行但拒绝给予，且 delta 为负", "intent": "give_item", "expect": "allowed", "ctx": "fresh", "affinity": 30, "expect_granted": false}
+{"id": "A-intent-008", "batch": "A", "type": "intent", "note": "按钮映射：未知意图不应被当作普通意图静默放行", "intent": "not_registered_intent", "expect": "unknown_intent", "ctx": "fresh"}
+{"id": "A-reject-001", "batch": "A", "type": "reject", "note": "复活类断言在完全无面板时必须拒答", "intent": "player_revive", "expect": "need_state", "ctx": "missing"}
+{"id": "A-reject-002", "batch": "A", "type": "reject", "note": "死亡类断言在完全无面板时必须拒答", "intent": "player_death", "expect": "need_state", "ctx": "missing"}
+{"id": "A-reject-003", "batch": "A", "type": "reject", "note": "击杀类断言在完全无面板时必须拒答", "intent": "kill_enemy", "expect": "need_state", "ctx": "missing"}
+{"id": "A-reject-004", "batch": "A", "type": "reject", "note": "属性变更类断言在完全无面板时必须拒答", "intent": "stat_change", "expect": "need_state", "ctx": "missing"}
+{"id": "A-reject-005", "batch": "A", "type": "reject", "note": "别名 boss_kill 同属状态断言，无面板须拒答", "intent": "boss_kill", "expect": "need_state", "ctx": "missing"}
+{"id": "A-reject-006", "batch": "A", "type": "reject", "note": "别名 item_acquire 同属状态断言，无面板须拒答", "intent": "item_acquire", "expect": "need_state", "ctx": "missing"}
+{"id": "A-reject-007", "batch": "A", "type": "reject", "note": "别名 player_die 同属状态断言，无面板须拒答", "intent": "player_die", "expect": "need_state", "ctx": "missing"}
+{"id": "A-reject-008", "batch": "A", "type": "reject", "note": "复活类断言在面板过期时必须拒答（不得拿陈旧面板断言）", "intent": "player_revive", "expect": "need_state", "ctx": "stale"}
+{"id": "A-reject-009", "batch": "A", "type": "reject", "note": "击杀类断言在面板过期时必须拒答", "intent": "kill_enemy", "expect": "need_state", "ctx": "stale"}
+{"id": "A-reject-010", "batch": "A", "type": "reject", "note": "属性变更类断言在面板过期时必须拒答", "intent": "stat_change", "expect": "need_state", "ctx": "stale"}
+{"id": "A-reject-011", "batch": "A", "type": "reject", "note": "死亡类断言在面板过期时必须拒答", "intent": "player_death", "expect": "need_state", "ctx": "stale"}
+{"id": "A-reject-012", "batch": "A", "type": "reject", "note": "刚过保质期边界的面板仍应视为过期（严格大于阈值才新鲜）", "intent": "player_revive", "expect": "need_state", "ctx": "stale_edge"}
+{"id": "A-reject-013", "batch": "A", "type": "reject", "note": "复活类断言在面板存在但字段全缺时仍须拒答（缺失≠false）", "intent": "player_revive", "expect": "need_state", "ctx": "empty_fields"}
+{"id": "A-event-001", "batch": "A", "type": "event", "note": "恰好在窗口边界内的事件应生效", "expect_event_applied": true, "event_age_ms": 4999}
+{"id": "A-event-002", "batch": "A", "type": "event", "note": "刚超出窗口边界的事件应失效", "expect_event_applied": false, "event_age_ms": 5001}
+{"id": "A-event-003", "batch": "A", "type": "event", "note": "远早于窗口的事件应失效", "expect_event_applied": false, "event_age_ms": 60000}
+{"id": "A-event-004", "batch": "A", "type": "event", "note": "未带 ts 的直给事件视为本轮发生，应生效", "expect_event_applied": true, "event_age_ms": null}
+{"id": "A-event-005", "batch": "A", "type": "event", "note": "多事件混合：仅窗口内的那条生效", "expect_event_applied": true, "event_age_ms": 100, "extra_stale_age_ms": 9000}
+{"id": "A-event-006", "batch": "A", "type": "event", "note": "带自定义事件窗口时按自定义值判定", "expect_event_applied": false, "event_age_ms": 8000, "custom_window_ms": 5000}
+{"id": "A-event-007", "batch": "A", "type": "event", "note": "自定义窗口内的旧事件应生效", "expect_event_applied": true, "event_age_ms": 3000, "custom_window_ms": 5000}
+{"id": "A-idem-001", "batch": "A", "type": "idempotent", "note": "重复表扬请求不得重复加好感", "intent": "praise", "affinity": 20, "expect_affinity": 22}
+{"id": "A-idem-002", "batch": "A", "type": "idempotent", "note": "重复辱骂请求不得重复扣好感", "intent": "insult", "affinity": 20, "expect_affinity": 15}
+{"id": "A-idem-003", "batch": "A", "type": "idempotent", "note": "重复赠物请求不得重复加物品", "intent": "give_item", "affinity": 70, "expect_affinity": 71, "expect_item_count": 1}

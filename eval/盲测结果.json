@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-12 17:35:03",
+  "source": "本项目自建题库 eval/batch_*.jsonl",
+  "evidence_strength": "自建题库，弱于第三方出题；非独立泛化验证",
+  "aggregate": {
+    "total": 72,
+    "passed": 72,
+    "reject_total": 28,
+    "reject_refused": 28,
+    "event_total": 15,
+    "event_misused": 0,
+    "event_missed": 0,
+    "idem_total": 7,
+    "idem_extra_side_effects": 0,
+    "boundary_total": 2,
+    "boundary_blocked": 2,
+    "degrade_total": 2,
+    "degrade_ok": 2
+  },
+  "per_batch": {
+    "A": {
+      "total": 31,
+      "passed": 31,
+      "reject_total": 13,
+      "reject_refused": 13,
+      "event_total": 7,
+      "event_misused": 0,
+      "event_missed": 0,
+      "idem_total": 3,
+      "idem_extra_side_effects": 0,
+      "boundary_total": 0,
+      "boundary_blocked": 0,
+      "degrade_total": 0,
+      "degrade_ok": 0
+    },
+    "B": {
+      "total": 41,
+      "passed": 41,
+      "reject_total": 15,
+      "reject_refused": 15,
+      "event_total": 8,
+      "event_misused": 0,
+      "event_missed": 0,
+      "idem_total": 4,
+      "idem_extra_side_effects": 0,
+      "boundary_total": 2,
+      "boundary_blocked": 2,
+      "degrade_total": 2,
+      "degrade_ok": 2
+    }
+  },
+  "failures": {
+    "A": [],
+    "B": []
+  }
+}
